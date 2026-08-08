@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Microsoft Clarity Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>脳内OSハック診断｜悪気のないバグを攻略する対人マニュアル</title>
+<meta name="description" content="MBTIの性格診断ではなく『対人の摩擦の取扱説明書』。相手の脳内OSを見抜き、ストレスなく動かすための神ムーブとNG行動を診断します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          base: '#0f172a',
+          basealt: '#0b1220',
+          panel: '#131e34',
+          ink: '#f8fafc',
+          dim: '#93a3bd',
+          neon: '#38bdf8',
+          mint: '#34d399',
+          danger: '#fb7185',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', '"Hiragino Kaku Gothic ProN"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root{
+    --neon:#38bdf8;
+    --mint:#34d399;
+  }
+  *{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(56,189,248,.14), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 20%, rgba(52,211,153,.10), transparent 55%),
+      #0f172a;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---- signature: gradient text ---- */
+  .grad-text{
+    background:linear-gradient(90deg, var(--neon), var(--mint));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ---- signature: OS spec-sheet card ---- */
+  .os-panel{
+    position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    border:1px solid rgba(148,163,184,.18);
+    border-radius:1.1rem;
+    overflow:hidden;
+  }
+  .os-panel::before{
+    content:'';
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+    opacity:.5;
+  }
+  .os-panel .os-topbar{
+    display:flex; align-items:center; gap:.5rem;
+    padding:.6rem .9rem;
+    border-bottom:1px solid rgba(148,163,184,.16);
+    background:rgba(0,0,0,.15);
+    font-family:'JetBrains Mono',monospace;
+    font-size:.7rem;
+    letter-spacing:.08em;
+    color:#93a3bd;
+  }
+  .os-dot{width:.5rem;height:.5rem;border-radius:999px;background:#334155;}
+
+  /* card base */
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+    border:1px solid rgba(148,163,184,.14);
+    border-radius:1rem;
+  }
+  .card-hover:hover{
+    border-color:rgba(56,189,248,.4);
+    box-shadow:0 0 0 1px rgba(56,189,248,.12), 0 12px 30px -14px rgba(56,189,248,.25);
+  }
+
+  /* option buttons for self-quiz */
+  .opt-btn{
+    text-align:left;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt-btn:hover{border-color:rgba(148,163,184,.4);}
+  .opt-btn.selected{
+    border-color:transparent;
+    background:linear-gradient(90deg, rgba(56,189,248,.16), rgba(52,211,153,.16));
+    box-shadow:inset 0 0 0 1.5px rgba(56,189,248,.55);
+  }
+  .opt-btn.selected .opt-mark{
+    background:linear-gradient(90deg, var(--neon), var(--mint));
+    border-color:transparent;
+  }
+  .opt-btn.selected .opt-mark::after{opacity:1;}
+  .opt-mark{
+    width:1.1rem;height:1.1rem;border-radius:999px;
+    border:1.5px solid rgba(148,163,184,.5);
+    flex:none;
+    position:relative;
+  }
+  .opt-mark::after{
+    content:'';
+    position:absolute; inset:3px;
+    border-radius:999px;
+    background:#0f172a;
+    opacity:0;
+  }
+
+  /* custom checkbox for partner quiz */
+  .chk-row{
+    transition:border-color .15s ease, background .15s ease;
+    cursor:pointer;
+  }
+  .chk-row:hover{border-color:rgba(148,163,184,.35);}
+  .chk-row.checked{
+    border-color:transparent;
+    background:linear-gradient(90deg, rgba(56,189,248,.12), rgba(52,211,153,.12));
+    box-shadow:inset 0 0 0 1.5px rgba(52,211,153,.55);
+  }
+  .chk-box{
+    width:1.15rem;height:1.15rem;border-radius:.35rem;
+    border:1.5px solid rgba(148,163,184,.5);
+    flex:none; position:relative;
+  }
+  .chk-row.checked .chk-box{
+    background:linear-gradient(135deg, var(--neon), var(--mint));
+    border-color:transparent;
+  }
+  .chk-row.checked .chk-box::after{
+    content:'';
+    position:absolute; left:3px; top:0px; width:5px; height:9px;
+    border-right:2px solid #06121f; border-bottom:2px solid #06121f;
+    transform:rotate(40deg);
+  }
+
+  /* section fade-in */
+  .reveal{
+    opacity:0; transform:translateY(14px);
+    max-height:0; overflow:hidden;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .reveal.shown{
+    opacity:1; transform:translateY(0);
+    max-height:none; overflow:visible;
+  }
+
+  /* progress dots */
+  .dot{width:.45rem;height:.45rem;border-radius:999px;background:rgba(148,163,184,.35);}
+  .dot.done{background:linear-gradient(90deg,var(--neon),var(--mint));}
+
+  /* tabs */
+  .tab-btn{
+    position:relative;
+    color:#93a3bd;
+    transition:color .15s ease;
+  }
+  .tab-btn.active{color:#f8fafc;}
+  .tab-underline{
+    position:absolute; left:0; bottom:-1px; height:2px;
+    background:linear-gradient(90deg,var(--neon),var(--mint));
+    border-radius:999px;
+    transition:transform .25s cubic-bezier(.65,0,.35,1), width .25s cubic-bezier(.65,0,.35,1);
+  }
+
+  /* scanning cursor for typewriter */
+  .caret{
+    display:inline-block; width:.55ch; margin-left:2px;
+    background:var(--mint);
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .ng-card{border-color:rgba(251,113,133,.28);}
+  .ng-card:hover{box-shadow:0 0 0 1px rgba(251,113,133,.25), 0 12px 30px -14px rgba(251,113,133,.3); border-color:rgba(251,113,133,.5);}
+
+  .step-badge{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.68rem;
+    letter-spacing:.14em;
+  }
+
+  ::selection{background:rgba(52,211,153,.35);}
+
+  /* subtle float for hero orb */
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-14px) rotate(3deg);}
+  }
+  .float-slow{animation:float 7s ease-in-out infinite;}
+</style>
+</head>
+<body class="bg-base text-ink font-body antialiased selection:bg-mint/30">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-base/70 border-b border-white/5">
+  <div class="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-neon to-mint"></div>
+      <span class="font-display text-sm tracking-wide">脳内OSハック診断</span>
+    </div>
+    <span class="hidden sm:block font-mono text-[.65rem] text-dim tracking-widest">v1.0 / PERSONAL OS DEBUGGER</span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="relative pt-32 pb-20 px-5 overflow-hidden">
+  <div class="absolute -top-10 right-[-4rem] w-72 h-72 rounded-full bg-neon/10 blur-3xl float-slow pointer-events-none"></div>
+  <div class="absolute top-40 left-[-4rem] w-72 h-72 rounded-full bg-mint/10 blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto text-center relative">
+    <p class="font-mono text-xs tracking-[.2em] text-mint mb-5">NO ASTROLOGY. NO GUESSWORK. JUST SPECS.</p>
+    <h1 class="font-display text-4xl sm:text-5xl font-semibold leading-tight">
+      <span class="grad-text">脳内OSハック診断</span>
+    </h1>
+    <p class="mt-3 text-dim text-sm sm:text-base">〜悪気のないバグを攻略する、対人マニュアル〜</p>
+
+    <p class="mt-8 text-[.95rem] sm:text-base leading-relaxed text-slate-200/90 max-w-xl mx-auto">
+      性格は「良い/悪い」ではなく、<span class="text-ink font-medium">脳の実装仕様の違い</span>。
+      摩擦の正体は、悪意ではなく仕様差分にすぎません。
+      2分の診断で、相手の「表面のゆらぎ」に惑わされず本当のOSを解析し、
+      あなたがノーストレスで動かせる<span class="text-mint font-medium">「神ムーブ」</span>と、
+      絶対踏んではいけない<span class="text-danger font-medium">「NG地雷」</span>を出力します。
+    </p>
+
+    <button id="startBtn"
+      class="mt-10 inline-flex items-center gap-2 px-6 py-3 rounded-full font-display text-sm font-semibold
+             bg-gradient-to-r from-neon to-mint text-base shadow-lg shadow-mint/20 hover:scale-[1.03] active:scale-[.98] transition-transform">
+      自己診断をはじめる（所要2分）
+      <span class="translate-y-px">↓</span>
+    </button>
+  </div>
+</section>
+
+<main class="max-w-3xl mx-auto px-5 pb-32">
+
+  <!-- ============ STEP 1 : SELF DIAGNOSIS ============ -->
+  <section id="step1" class="pt-6">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="step-badge text-neon">STEP 1 / 04</span>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+    <h2 class="font-display text-xl sm:text-2xl font-semibold mt-2">まずは、あなた自身の脳内OSを診断</h2>
+    <p class="text-dim text-sm mt-2">直感で、AかBのどちらかを選んでください。深く考えなくてOKです。</p>
+
+    <div id="selfQuizList" class="mt-8 space-y-6"></div>
+
+    <div class="flex items-center gap-2 mt-6">
+      <div id="selfDots" class="flex gap-1.5"></div>
+      <span id="selfProgressText" class="font-mono text-xs text-dim ml-1">0 / 4 回答済み</span>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 : SELF RESULT ============ -->
+  <section id="step2" class="reveal mt-16">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="step-badge text-mint">STEP 2 / 04</span>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+    <h2 class="font-display text-xl sm:text-2xl font-semibold mt-2">あなたの解析結果</h2>
+
+    <div class="os-panel mt-6">
+      <div class="os-topbar">
+        <span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span>
+        <span class="ml-2">SELF_SCAN.log</span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p class="font-mono text-xs text-dim tracking-widest">SUBJECT / あなた</p>
+        <p class="font-display text-4xl sm:text-5xl font-bold mt-2">
+          <span class="grad-text" id="selfTypeCode">----</span>
+        </p>
+        <p id="selfTypeDesc" class="text-sm text-slate-200/90 mt-3 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <div class="text-center mt-10">
+      <p class="text-dim text-sm mb-4">次に、攻略したい「あの人」の脳内OSを見抜きます。</p>
+      <button id="toStep3Btn"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-display text-sm font-semibold
+               border border-mint/40 text-mint hover:bg-mint/10 transition-colors">
+        「あの人」を解析する ↓
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 : PARTNER DIAGNOSIS ============ -->
+  <section id="step3" class="reveal mt-16">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="step-badge text-neon">STEP 3 / 04</span>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+    <h2 class="font-display text-xl sm:text-2xl font-semibold mt-2">「あの人」のペルソナを剥がす</h2>
+    <p class="text-dim text-sm mt-2 leading-relaxed">
+      仕事モードや対人用の愛想（＝ゆらぎ）に騙されないための質問です。
+      当てはまるものを<span class="text-ink font-medium">いくつでもチェック</span>してください。
+    </p>
+
+    <div id="partnerQuizList" class="mt-8 space-y-10"></div>
+
+    <button id="diagnoseBtn"
+      class="mt-10 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-display text-sm font-semibold
+             bg-gradient-to-r from-neon to-mint text-base shadow-lg shadow-mint/20 hover:scale-[1.02] active:scale-[.98] transition-transform">
+      解析結果を見る
+    </button>
+  </section>
+
+  <!-- ============ STEP 4 : RESULT ============ -->
+  <section id="step4" class="reveal mt-16">
+    <div class="flex items-center gap-3 mb-1">
+      <span class="step-badge text-mint">STEP 4 / 04</span>
+      <div class="h-px flex-1 bg-white/10"></div>
+    </div>
+    <h2 class="font-display text-xl sm:text-2xl font-semibold mt-2">攻略ブリーフィング</h2>
+
+    <!-- persona -->
+    <div class="os-panel mt-6">
+      <div class="os-topbar">
+        <span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span>
+        <span class="ml-2">TARGET_SCAN.log</span>
+      </div>
+      <div class="p-6 sm:p-8">
+        <p class="font-mono text-xs text-dim tracking-widest">SUBJECT / あの人</p>
+        <p class="font-display text-4xl sm:text-5xl font-bold mt-2">
+          <span class="grad-text" id="partnerTypeCode">----</span>
+        </p>
+        <p id="partnerTypeDesc" class="text-sm text-slate-200/90 mt-3 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- scene tabs -->
+    <div class="mt-10 sticky top-14 z-30 bg-base/80 backdrop-blur pt-2 pb-1">
+      <div id="tabBar" class="relative flex gap-6 border-b border-white/10 text-sm font-display">
+        <button class="tab-btn pb-3" data-scene="daily">日常・カフェ</button>
+        <button class="tab-btn pb-3" data-scene="work">仕事・交渉</button>
+        <button class="tab-btn pb-3" data-scene="love">恋愛・デート</button>
+        <span id="tabUnderline" class="tab-underline"></span>
+      </div>
+    </div>
+
+    <!-- scene specific notes -->
+    <div class="card p-5 sm:p-6 mt-6">
+      <p class="font-mono text-xs text-mint tracking-widest mb-3">SCENE BRIEF</p>
+      <ul id="sceneNotes" class="space-y-3 text-sm leading-relaxed text-slate-200/90"></ul>
+    </div>
+
+    <!-- god moves -->
+    <div class="mt-12">
+      <h3 class="font-display text-lg font-semibold flex items-center gap-2">
+        <span class="text-mint">◆</span> 切るべき神ムーブ（手札）
+      </h3>
+      <p class="text-dim text-xs mt-1">相手の4軸に刺さる、自発的アクション</p>
+      <div id="godMovesGrid" class="grid sm:grid-cols-2 gap-4 mt-5"></div>
+    </div>
+
+    <!-- ng bombs -->
+    <div class="mt-12">
+      <h3 class="font-display text-lg font-semibold flex items-center gap-2">
+        <span class="text-danger">✕</span> 絶対NG爆弾
+      </h3>
+      <p class="text-dim text-xs mt-1">悪気なく地雷を踏み抜く、絶対回避行動</p>
+      <div id="ngMovesGrid" class="grid sm:grid-cols-2 gap-4 mt-5"></div>
+    </div>
+
+    <div class="text-center mt-14">
+      <button id="resetBtn" class="font-mono text-xs text-dim hover:text-mint underline underline-offset-4 transition-colors">
+        もう一度、別の人を診断する
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-white/5 py-8 text-center">
+  <p class="font-mono text-[.65rem] tracking-widest text-dim/70">脳内OSハック診断 — for entertainment / self-understanding purposes</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     DATA
+  ========================================================= */
+  const letterDesc = {
+    E:'社交的でエネルギッシュ', I:'省エネ・内省型',
+    S:'現実・実務ベース',       N:'抽象・仕組み好き',
+    T:'論理・合理最優先',       F:'共感・関係最優先',
+    J:'計画・秩序重視',         P:'即興・柔軟重視',
+  };
+
+  const godMoves = {
+    J:'当日の集合前に自分から「今日〇時集合だよね」と先手確認し、リスクを肩代わりする',
+    P:'「AとBどっちの気分？」と枠だけ作って、現場で選ばせる',
+    S:'身近なモノ・店舗・アプリの「裏側の仕組み・解剖図」を語る',
+    N:'相手の浅いツッコミを拾い「その例外面白い！じゃあ次は〇〇って問題起きない？」と跳ね返す',
+    T:'感情ケアを省き、事実データと数字だけでサッパリ処理する',
+    F:'長話を聞かず「要するに〇〇と思われたのが一番嫌だったんだね」と感情の核を一言で要約する',
+    E:'相手の投げたボール（発言）を拾って、テンポよく打ち返す',
+    I:'無理に話しかけず、同じ空間で別々のことをする「心地よい無言」を作る',
+  };
+
+  const ngMoves = {
+    J:'当日のノープラン進行や、無連絡の遅刻',
+    P:'分単位で予定をガチガチに拘束する',
+    S:'抽象的な「もしも〜」という、役に立たない仮説論を延々語る',
+    N:'「で、それ何の役に立つの？」と現実論で会話を殺す',
+    T:'理由を言わずに不機嫌になり、黙り込む（心のブラックボックス化）',
+    F:'正論での論破や、冷徹すぎる事実の指摘',
+    E:'目の前で発言を完全にスルー・無視する',
+    I:'「もっとテンション上げていこう！」と、無理やり領域に踏み込む',
+  };
+
+  const axisIcon = { E:'🗣️', I:'🌙', S:'📍', N:'🧠', T:'⚖️', F:'💛', J:'📅', P:'🎲' };
+
+  const sceneText = {
+    E:{ daily:'雑談は振れば振るほど食いつきがいいタイプ。既読を長時間放置すると微妙に気にするので、スタンプ1つでも即レスを。',
+        work:'会議では話を振られると案が転がるタイプ。発言の壁打ち役に回すと場が一気に回る。',
+        love:'連絡が途切れると不安になりやすい。多少軽くていいので、テンポよく返すのが正解。' },
+    I:{ daily:'毎回誘わなくてOK。「来ても来なくてもいい」くらいの温度感の誘い方が一番刺さる。',
+        work:'会議中に無言でも焦らせなくていい。発言は事前にチャットで振っておくと質が上がる。',
+        love:'会う頻度より「隣で何もしない時間」の心地よさが愛情のバロメーター。詰めすぎ注意。' },
+    S:{ daily:'「とりあえず行ってみよう」より「何時にどこで何を」の方が安心して動ける。',
+        work:'抽象的な方針だけ渡すと止まる。手順書・実例・過去データとセットで渡すと動きが速い。',
+        love:'サプライズより「いつ・どこで・何をするか」を先出しした方が結局喜ばれる。' },
+    N:{ daily:'「もし〜だったら」の妄想トークにつき合うと一気に距離が縮む。',
+        work:'「この仕組み、根本から変えられない？」という余白を残すと急に本気を出す。',
+        love:'「将来2人でどうなってたら理想？」のような未来トークが好物。' },
+    T:{ daily:'慰め言葉より「原因は何だったんだろうね」と一緒に分析してあげる方が喜ばれる。',
+        work:'感情論を挟まず、事実と数字と結論から先に話すと一気に信頼される。',
+        love:'「さみしかった」より「何が問題だったのか」を淡々と話す方が実は伝わりやすい。' },
+    F:{ daily:'愚痴には正論より先に「それはしんどかったね」の一言をねじ込む。',
+        work:'指摘の前に「頑張ってたのは知ってる」を一言添えるだけで通りやすくなる。',
+        love:'解決策の提示より先に、まず気持ちをまるごと受け止めるのが最優先。' },
+    J:{ daily:'「行き当たりばったり」は本人も気づかないレベルでストレス。ざっくりでも先にプランを共有する。',
+        work:'締切と手順は前もって明示するほど信頼を得る。土壇場での変更は事故のもと。',
+        love:'デートは行き先未定より、ざっくりでも「流れ」を決めておくと安心して楽しめる。' },
+    P:{ daily:'がちがちの予定より「AかBか」くらいの余白がある誘い方の方が長続きする。',
+        work:'締切ギリギリで本気を出すタイプ。早めのリマインドより「締切そのもの」を握る方が効く。',
+        love:'「何時集合で何する」より「会ってから決めよう」の方が実はテンションが上がる。' },
+  };
+
+  const sceneLabel = { daily:'日常・カフェ', work:'仕事・交渉', love:'恋愛・デート' };
+
+  const selfQuestions = [
+    { axis:'TF', q:'トラブルや意見対立が起きた時、脳が真っ先に優先するのは？',
+      options:[
+        { letter:'T', text:'事実関係と客観的な論理・効率' },
+        { letter:'F', text:'相手の感情や関係性の維持・配慮' },
+      ]},
+    { axis:'SN', q:'普段の会話や思考で、最も頭が活性化するのは？',
+      options:[
+        { letter:'N', text:'「もし〜だったら」という抽象的な仮説や仕組み・概念' },
+        { letter:'S', text:'「今どうなっているか」という具体的な事実・実例・目に見える体験' },
+      ]},
+    { axis:'EI', q:'休日や1日の終わりの、脳のリカバリー方法は？',
+      options:[
+        { letter:'E', text:'人と話したり、外の刺激を受けることで元気になる' },
+        { letter:'I', text:'1人で静かに過ごす「無言の空間」で充電する' },
+      ]},
+    { axis:'JP', q:'予定やタスクに対して、脳が心地よいと感じるのは？',
+      options:[
+        { letter:'J', text:'あらかじめスケジュールや期限が確定している状態' },
+        { letter:'P', text:'その場のノリや気分で柔軟に変更できる余白がある状態' },
+      ]},
+  ];
+
+  // axis order for building 4-letter codes: EI, SN, TF, JP
+  const AXES = ['EI','SN','TF','JP'];
+
+  const partnerAxisQuestions = {
+    EI:{
+      surfaceLetter:'E', coreLetter:'I',
+      title:'相手のE/I軸（エネルギーの向き）',
+      items:[
+        { side:'surface', text:'職場や飲み会など人がいる場では、自分から場を回したり愛想よく話しかける' },
+        { side:'surface', text:'会話の返答が早く、沈黙ができると気まずそうに自分から話題を出そうとする' },
+        { side:'surface', text:'連絡（LINE・Slackなど）のレスポンスが早く、文章のテンポ感が軽い' },
+        { side:'core',    text:'長時間の集団行動のあと、露骨に疲れを見せたり「1人になりたいオーラ」を出し始める' },
+        { side:'core',    text:'予定がない休日や、誰とも会わない「完全オフ時間」を何より大切にしている' },
+        { side:'core',    text:'1対1や親しい間柄になると、無言の空間があっても全く気にせず平気でいられる' },
+      ],
+    },
+    SN:{
+      surfaceLetter:'S', coreLetter:'N',
+      title:'相手のS/N軸（認知と関心領域）',
+      items:[
+        { side:'surface', text:'会話や仕事で「で、具体的にどうすればいい？（手順・日付・金額）」をすぐ確認してくる' },
+        { side:'surface', text:'「実際に体験したこと」や「目に見える実績・データ」がない話にはあまり乗ってこない' },
+        { side:'surface', text:'雑談の話題が「最近買ったモノ」「美味しい店」「旅行の予定」など、現実の出来事中心' },
+        { side:'core',    text:'「もし〜だったらどうする？」というIF（仮説）の話で目が輝く' },
+        { side:'core',    text:'一見関係ない2つの事象を結びつけて「これって要するに〇〇って構造じゃない？」と持論を語る' },
+        { side:'core',    text:'既存のやり方やルールに対して「もっと根本から仕組みを変えたら面白くない？」と改修案を出したがる' },
+      ],
+    },
+    TF:{
+      surfaceLetter:'F', coreLetter:'T',
+      title:'相手のT/F軸（判断基準と優先順位）',
+      items:[
+        { side:'surface', text:'普段の会話で「わかる〜」「大変だったね」と共感や配慮を口にする' },
+        { side:'surface', text:'誰かが怒られていたり場が気まずくなると、空気を和らげようと気を遣う' },
+        { side:'surface', text:'「〇〇さんが喜ぶから」「みんなが納得するから」という理由で行動することがある' },
+        { side:'core',    text:'議論やトラブルが起きると、感情を切り離して「で、原因と事実関係は？」と客観視する' },
+        { side:'core',    text:'「言い方が冷たい」のと「筋が通っていない」のとでは、後者に強く腹を立てる' },
+        { side:'core',    text:'最終的な意思決定の瞬間は、義理や人情よりも費用対効果・合理性を優先する' },
+      ],
+    },
+    JP:{
+      surfaceLetter:'J', coreLetter:'P',
+      title:'相手のJ/P軸（進行・コントロール）',
+      items:[
+        { side:'surface', text:'仕事や待ち合わせの時間・納期を守り、リマインドなどもきちんとする' },
+        { side:'surface', text:'旅行やイベントの際、行く場所やタイムスケジュールを事前に決めたがる' },
+        { side:'surface', text:'部屋やデスク周り、タスクの整理整頓が一定以上できている' },
+        { side:'core',    text:'突発的なトラブルや急な予定変更が起きても「ま、いっか」と一瞬で順応する' },
+        { side:'core',    text:'分単位で行動を縛られると、途中で息苦しくなって逃げ出したくなる' },
+        { side:'core',    text:'締切ギリギリにならないと本気が出ない（一気に処理するタイプ）' },
+      ],
+    },
+  };
+
+  /* =========================================================
+     STATE
+  ========================================================= */
+  const selfAnswers = { EI:null, SN:null, TF:null, JP:null };
+  let currentScene = 'daily';
+  let partnerType = null;
+
+  /* =========================================================
+     HELPERS
+  ========================================================= */
+  function typeDescSentence(letters){
+    return letters.split('').map(l => letterDesc[l]).join(' × ');
+  }
+
+  function el(tag, cls, html){
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function reveal(id){
+    const s = document.getElementById(id);
+    s.classList.add('shown');
+  }
+
+  /* =========================================================
+     STEP 1 — build self quiz
+  ========================================================= */
+  const selfQuizList = document.getElementById('selfQuizList');
+  const selfDots = document.getElementById('selfDots');
+  const selfProgressText = document.getElementById('selfProgressText');
+
+  selfQuestions.forEach((item, qi) => {
+    const wrap = el('div', 'card p-5 sm:p-6');
+    wrap.innerHTML = `
+      <p class="font-mono text-xs text-neon mb-2">Q${qi+1}</p>
+      <p class="text-[.95rem] sm:text-base font-medium leading-relaxed mb-4">${item.q}</p>
+      <div class="grid sm:grid-cols-2 gap-3" data-axis="${item.axis}"></div>
+    `;
+    const optGrid = wrap.querySelector('[data-axis]');
+    item.options.forEach(opt => {
+      const btn = el('button', 'opt-btn card p-4 flex items-start gap-3 rounded-xl');
+      btn.type = 'button';
+      btn.dataset.axis = item.axis;
+      btn.dataset.letter = opt.letter;
+      btn.innerHTML = `<span class="opt-mark mt-0.5"></span><span class="text-sm leading-relaxed">${opt.text}</span>`;
+      btn.addEventListener('click', () => {
+        optGrid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selfAnswers[item.axis] = opt.letter;
+        updateSelfProgress();
+      });
+      optGrid.appendChild(btn);
+    });
+    selfQuizList.appendChild(wrap);
+
+    const dot = el('span', 'dot');
+    dot.dataset.axis = item.axis;
+    selfDots.appendChild(dot);
+  });
+
+  function updateSelfProgress(){
+    const answered = AXES.filter(a => selfAnswers[a]);
+    selfDots.querySelectorAll('.dot').forEach(d => {
+      d.classList.toggle('done', !!selfAnswers[d.dataset.axis]);
+    });
+    selfProgressText.textContent = `${answered.length} / 4 回答済み`;
+    if (answered.length === 4) {
+      computeSelfResult();
+      reveal('step2');
+    }
+  }
+
+  function computeSelfResult(){
+    const code = AXES.map(a => selfAnswers[a]).join('');
+    document.getElementById('selfTypeCode').textContent = code;
+    document.getElementById('selfTypeDesc').textContent =
+      `あなたの脳内OSは【${code}】型（${typeDescSentence(code)}）。この特性を踏まえて、次は相手の仕様を解析しましょう。`;
+  }
+
+  /* =========================================================
+     STEP 3 — build partner quiz
+  ========================================================= */
+  const partnerQuizList = document.getElementById('partnerQuizList');
+  const partnerChecks = {}; // axis -> {surface:0, core:0}
+
+  AXES.forEach(axis => {
+    const data = partnerAxisQuestions[axis];
+    partnerChecks[axis] = { surface:0, core:0 };
+
+    const block = el('div', '');
+    block.innerHTML = `
+      <h3 class="font-display text-base sm:text-lg font-semibold flex items-center gap-2">
+        <span class="text-mint font-mono text-xs">${axis === 'EI' ? '01' : axis === 'SN' ? '02' : axis === 'TF' ? '03' : '04'}</span>
+        ${data.title}
+      </h3>
+      <div class="mt-4 space-y-2.5" data-checklist="${axis}"></div>
+    `;
+    const list = block.querySelector('[data-checklist]');
+    data.items.forEach((it, idx) => {
+      const row = el('label', 'chk-row card p-3.5 flex items-start gap-3 rounded-xl');
+      row.innerHTML = `<span class="chk-box mt-0.5"></span><span class="text-sm leading-relaxed">${it.text}</span>`;
+      row.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nowChecked = !row.classList.contains('checked');
+        row.classList.toggle('checked', nowChecked);
+        partnerChecks[axis][it.side] += nowChecked ? 1 : -1;
+      });
+      list.appendChild(row);
+    });
+    partnerQuizList.appendChild(block);
+  });
+
+  function judgeAxis(axis){
+    const { surface, core } = partnerChecks[axis];
+    const { surfaceLetter, coreLetter } = partnerAxisQuestions[axis];
+    if (core >= surface || core >= 1) return coreLetter;
+    return surfaceLetter;
+  }
+
+  function computePartnerResult(){
+    const code = AXES.map(judgeAxis).join('');
+    partnerType = code;
+    document.getElementById('partnerTypeCode').textContent = code;
+    document.getElementById('partnerTypeDesc').textContent =
+      `相手の真のOS：${code}（表面のゆらぎに惑わされない本質は「${typeDescSentence(code)}」）。以下の手札で、ノーストレスに動かしましょう。`;
+
+    renderMoves(code);
+    renderScene();
+  }
+
+  function renderMoves(code){
+    const godGrid = document.getElementById('godMovesGrid');
+    const ngGrid = document.getElementById('ngMovesGrid');
+    godGrid.innerHTML = '';
+    ngGrid.innerHTML = '';
+
+    code.split('').forEach(letter => {
+      const god = el('div', 'card card-hover p-5 rounded-xl transition-shadow');
+      god.innerHTML = `
+        <p class="font-mono text-xs text-mint tracking-widest">${axisIcon[letter]}  ${letter}対策</p>
+        <p class="text-sm leading-relaxed mt-2">${godMoves[letter]}</p>
+      `;
+      godGrid.appendChild(god);
+
+      const ng = el('div', 'card ng-card p-5 rounded-xl transition-shadow');
+      ng.innerHTML = `
+        <p class="font-mono text-xs text-danger tracking-widest">${axisIcon[letter]}  ${letter}地雷</p>
+        <p class="text-sm leading-relaxed mt-2">${ngMoves[letter]}</p>
+      `;
+      ngGrid.appendChild(ng);
+    });
+  }
+
+  function renderScene(){
+    const notes = document.getElementById('sceneNotes');
+    notes.innerHTML = '';
+    partnerType.split('').forEach(letter => {
+      const li = el('li', 'flex gap-3');
+      li.innerHTML = `
+        <span class="font-mono text-xs text-neon mt-0.5 flex-none">${letter}</span>
+        <span>${sceneText[letter][currentScene]}</span>
+      `;
+      notes.appendChild(li);
+    });
+  }
+
+  /* =========================================================
+     EVENTS
+  ========================================================= */
+  document.getElementById('startBtn').addEventListener('click', () => {
+    document.getElementById('step1').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  document.getElementById('toStep3Btn').addEventListener('click', () => {
+    reveal('step3');
+    requestAnimationFrame(() => {
+      document.getElementById('step3').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  document.getElementById('diagnoseBtn').addEventListener('click', () => {
+    computePartnerResult();
+    reveal('step4');
+    requestAnimationFrame(() => {
+      document.getElementById('step4').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    // reset partner checks + UI, keep self result
+    AXES.forEach(a => { partnerChecks[a] = { surface:0, core:0 }; });
+    document.querySelectorAll('.chk-row.checked').forEach(r => r.classList.remove('checked'));
+    document.getElementById('step4').classList.remove('shown');
+    document.getElementById('step3').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  // tabs
+  const tabBar = document.getElementById('tabBar');
+  const tabUnderline = document.getElementById('tabUnderline');
+  const tabButtons = Array.from(tabBar.querySelectorAll('.tab-btn'));
+
+  function positionUnderline(btn){
+    tabUnderline.style.width = btn.offsetWidth + 'px';
+    tabUnderline.style.transform = `translateX(${btn.offsetLeft}px)`;
+  }
+
+  function setActiveTab(scene){
+    currentScene = scene;
+    tabButtons.forEach(b => b.classList.toggle('active', b.dataset.scene === scene));
+    const activeBtn = tabButtons.find(b => b.dataset.scene === scene);
+    positionUnderline(activeBtn);
+    if (partnerType) renderScene();
+  }
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => setActiveTab(btn.dataset.scene));
+  });
+
+  window.addEventListener('resize', () => {
+    const activeBtn = tabButtons.find(b => b.dataset.scene === currentScene);
+    if (activeBtn) positionUnderline(activeBtn);
+  });
+
+  // init
+  setActiveTab('daily');
+})();
+</script>
+</body>
+</html>
